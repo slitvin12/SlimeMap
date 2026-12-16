@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SlimeMap — мини-карта и компас для Slime Rancher 2</title>
+  <meta name="description" content="Автономная круглая мини-карта, 450+ меток атласа, компас, рельеф Острова Классики и кооператив Lycoreia для Slime Rancher 2. Скачайте SlimeMap v1.2.0.">
+  <meta name="theme-color" content="#241b4d">
+  <meta property="og:title" content="SlimeMap • Slime Rancher 2">
+  <meta property="og:description" content="Автономная мини-карта с рельефом, 450+ метками атласа, компасом, поддержкой Острова Классики и кооператива Lycoreia. Без читов — настройки по F7.">
+  <meta property="og:image" content="https://slitvin12.github.io/SlimeMap/media/share.png">
+  <meta property="og:image:alt" content="SlimeMap — автономная мини-карта и компас для Slime Rancher 2">
+  <meta property="og:url" content="https://slitvin12.github.io/SlimeMap/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://slitvin12.github.io/SlimeMap/">
+  <link rel="icon" href="media/favicon.png" type="image/png">
+  <link rel="preload" href="media/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/hero-bg.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 6.5C5.2 5.2 8.7 5.2 12 7c3.3-1.8 6.8-1.8 9.5-.5v12.2c-2.7-1.3-6.2-1.3-9.5.5-3.3-1.8-6.8-1.8-9.5-.5V6.5Z"/><path d="M12 7v12.2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.42c.57.11.78-.25.78-.55v-2.16c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.69.08-.69 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a11.15 11.15 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.24 5.68.41.36.78 1.06.78 2.13v3.17c0 .31.2.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0Q18 14 32 16Q18 18 16 32Q14 18 0 16Q14 14 16 0"/></symbol>
+</svg>
+<a class="skip" href="#features" data-en="Skip to features">К возможностям</a>
+<header>
+  <a class="author" href="https://github.com/slitvin12"><img src="media/mascot-slime.webp" width="46" height="46" alt="">slitvin12</a>
+  <nav aria-label="Разделы" data-label="Navigation">
+    <a data-en="Features" href="#features">Возможности</a>
+    <a data-en="Update 1.2.0" href="#spotlight">Остров и кооп</a>
+    <a data-en="Install" href="#install">Установка</a>
+  </nav>
+  <div class="tools">
+    <a href="?lang=en" id="language" lang="en" aria-label="English">EN</a>
+    <a href="https://github.com/slitvin12/SlimeMap" aria-label="GitHub" class="repo"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+    <button type="button" class="menu" aria-label="Меню" data-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="scenery"><img src="media/hero-bg.webp" width="1860" height="845" fetchpriority="high" alt=""></div>
+  <div class="intro">
+    <h1><img src="media/logo.webp" alt="SlimeMap" fetchpriority="high"></h1>
+    <p data-en="Standalone terrain minimap, compass and 450+ atlas markers for Slime Rancher 2 — zero cheats, press F7.">Автономная мини-карта с рельефом, компас и 450+ меток атласа для Slime Rancher 2 — без читов, настройки по F7.</p>
+    <div class="actions">
+      <a href="https://github.com/slitvin12/SlimeMap/releases/download/v1.2.0/SlimeMap-1.2.0.zip" class="btn download"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download v1.2.0">Скачать v1.2.0</span></a>
+      <a class="btn watch" href="https://github.com/slitvin12/SlimeMap/blob/main/docs/MANUAL.md"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Full guide">Руководство</span></a>
+    </div>
+    <div class="subline"><span data-en="Free standalone mod • 0 hooks">Бесплатный мод • 0 хуков</span> <b>•</b> <span data-en="9 languages • Press F7">9 языков • настройки по F7</span></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C180 80 402 5 654 34S1025 94 1440 11V78H0Z"/></svg>
+  <a href="#features" aria-label="К возможностям" data-label="Explore features" class="down"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
+</section>
+<section id="features" class="cream">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg> <span data-en="Inside the game • Press F7">В игре • Нажми F7</span> <svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></div>
+    <h2 data-en="Explore every island">Всё для навигации</h2>
+    <div class="index" role="tablist" aria-label="Модули" data-label="Modules">
+      <button type="button" role="tab" id="tab-minimap" data-feature="minimap" aria-selected="true" tabindex="0" aria-controls="profile" aria-label="Мини-карта и компас" data-label="Terrain Minimap & Compass"><img src="media/icon-minimap.webp" alt="" width="90" height="90"><span data-en="Minimap">Рельеф</span></button>
+      <button type="button" role="tab" id="tab-atlas" data-feature="atlas" aria-selected="false" tabindex="-1" aria-controls="profile" aria-label="450+ меток атласа и капсул" data-label="450+ Atlas Markers & Capsules"><img src="media/icon-atlas.webp" alt="" width="90" height="90"><span data-en="Atlas">Атлас</span></button>
+      <button type="button" role="tab" id="tab-island" data-feature="island" aria-selected="false" tabindex="-1" aria-controls="profile" aria-label="Поддержка Острова Классики" data-label="Classic Island Support"><img src="media/icon-island.webp" alt="" width="90" height="90"><span data-en="Island">Остров</span></button>
+      <button type="button" role="tab" id="tab-coop" data-feature="coop" aria-selected="false" tabindex="-1" aria-controls="profile" aria-label="Кооператив Lycoreia" data-label="Lycoreia Co-op Live Peers"><img src="media/icon-coop.webp" alt="" width="90" height="90"><span data-en="Co-op">Кооп</span></button>
+      <button type="button" role="tab" id="tab-lang" data-feature="lang" aria-selected="false" tabindex="-1" aria-controls="profile" aria-label="9 языков и свои метки" data-label="9 Languages & Custom Waypoints"><img src="media/icon-lang.webp" alt="" width="90" height="90"><span data-en="9 Langs">Языки</span></button>
+    </div>
+    <div id="profile" role="tabpanel" aria-labelledby="tab-minimap" tabindex="0">
+      <div class="clip">
+        <a href="media/showcase-hud.webp" id="shot-link" data-lightbox aria-label="Открыть скриншот крупнее" data-label="Zoom screenshot">
+          <img id="demo" src="media/showcase-hud.webp" width="1440" height="810" alt="Мини-карта и компас в игре">
+          <span class="zoom-badge" aria-hidden="true"><svg class="ico"><use href="#i-zoom"/></svg></span>
+        </a>
+      </div>
+      <div class="entry" aria-live="polite">
+        <h3 id="name">Мини-карта и компас</h3>
+        <p id="tip">Выбери режим «Рельеф» или «Радар», подстрой диаметр (S/M/L), масштаб 30–300 м, любой угол экрана и прозрачность фона. Включи полосу компаса на 50–1000 м (до 16 меток) и переключи вращение на «Север сверху» или по взгляду.</p>
+        <div class="home"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><div><strong data-en="Where to configure">Где настроить</strong><span id="where">Клавиша F7 · UserData\SlimeMap\navigation.cfg</span></div></div>
+      </div>
+    </div>
+    <p class="extra" data-en="Pure exploration without cheats. SlimeMap installs zero Harmony hooks, never edits your .sav files and automatically takes over minimap rendering if Creator Toolkit is also installed.">Чистая навигация без читов. SlimeMap не ставит Harmony-хуков, не трогает файлы .sav и автоматически забирает на себя мини-карту и компас, если рядом установлен Creator Toolkit.</p>
+  </div>
+</section>
+<section id="spotlight">
+  <div class="wrap showcase">
+    <div class="island-copy">
+      <div data-en="Update 1.2.0" class="eyebrow">Обновление 1.2.0</div>
+      <h2 data-en="Classic Island & Live Co-op">Остров Классики и кооператив</h2>
+      <p data-en="Explore Classic Slimes 1.4.0 with live contour terrain, all 6 biome pins, 2 map nodes, the Ancient Portal and Classic Gordos — plus official Lycoreia SDK v1 (2.2.0-rc1) live co-op peer tracking and hardened OS/regional locale detection.">Исследуй Остров Классики из Classic Slimes 1.4.0 с живым контурным рельефом, 6 биомами, 2 узлами карты, Древним порталом и классическими гордо — а в кооперативе Lycoreia 2.2.0-rc1 следи за напарниками через официальный SDK v1.</p>
+      <p class="notice"><a href="https://slitvin12.github.io/ClassicSlimes/" data-en="Explore Classic Slimes →">Посмотреть Classic Slimes →</a><br><span data-en="Optional. Zero dependencies — completely hidden with no warnings when absent.">Оба модуля необязательны: без них ничего лишнего не отображается и в логе нет предупреждений.</span></p>
+    </div>
+    <a href="media/showcase-island.webp" class="trailer-frame" data-lightbox aria-label="Открыть кадр мини-карты на Острове Классики" data-label="Open Classic Island minimap screenshot">
+      <img src="media/showcase-island.webp" width="1440" height="810" alt="Мини-карта Острова Классики и компас в игре" data-alt="Classic Island live terrain minimap and compass">
+      <span class="play"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+    </a>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C180 80 402 5 654 34S1025 94 1440 11V78H0Z"/></svg>
+</section>
+<section id="install" class="cream">
+  <div class="wrap install-grid">
+    <div>
+      <div data-en="Slime Rancher 2 • Windows" class="eyebrow">Slime Rancher 2 • Windows</div>
+      <h2 data-en="Installation">Установка</h2>
+      <p data-en="Tested with Slime Rancher 2 v1.3.0 and MelonLoader 0.7+. Single self-contained SlimeMap.dll — no extra libraries required.">Проверено на Slime Rancher 2 1.3.0 и MelonLoader 0.7+. Всё в одном файле <code>SlimeMap.dll</code> без лишних зависимостей.</p>
+      <a href="https://github.com/slitvin12/SlimeMap/releases/download/v1.2.0/SlimeMap-1.2.0.zip" class="btn download"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download v1.2.0">Скачать v1.2.0</span></a>
+      <div class="more">ZIP • 1 DLL <b>·</b> <a data-en="All releases" href="https://github.com/slitvin12/SlimeMap/releases">Все релизы</a></div>
+    </div>
+    <ol>
+      <li><strong><span data-en="Install">Установи</span> <a href="https://github.com/LavaGang/MelonLoader/releases">MelonLoader 0.7+</a></strong>
+        <p><span data-en="Run the game once to create the">Запусти игру один раз, чтобы появилась папка</span> <code>Mods</code><span data-en=" folder, then close the game.">, затем закрой игру.</span></p>
+      </li>
+      <li><strong data-en="Drop SlimeMap.dll into Mods">Положи SlimeMap.dll в папку Mods</strong>
+        <p><span data-en="Extract the ZIP and place">Распакуй архив и скопируй</span> <code>SlimeMap.dll</code> <span data-en="directly into">прямо в папку</span> <code>Slime Rancher 2\Mods</code>.</p>
+      </li>
+      <li><strong data-en="Load a save and press F7">Загрузи сейв и нажми F7</strong>
+        <p data-en="The minimap starts off by default — pick Terrain or Radar in the F7 card. Settings save automatically to UserData\SlimeMap\navigation.cfg.">Мини-карта по умолчанию выключена — выбери режим «Рельеф» или «Радар» в окне F7. Настройки сразу сохраняются в <code>UserData\SlimeMap\navigation.cfg</code>.</p>
+      </li>
+      <li><strong data-en="Rebind on laptops if needed">Смени клавишу на ноутбуке при желании</strong>
+        <p><span data-en="Click “F7 · change…” inside settings, or edit">Нажми «F7 · изменить…» в окне настроек или открой</span> <code>UserData\SlimeMap\hotkey.cfg</code> <span data-en="and set e.g. menu.key=Home.">и укажи, например, <code>menu.key=Home</code>.</span></p>
+      </li>
+    </ol>
+  </div>
+  <div class="wrap faq">
+    <h2 data-en="Frequently asked questions">Частые вопросы</h2>
+    <details><summary data-en="How does it work with Creator Toolkit?">Как SlimeMap работает рядом с Creator Toolkit?</summary><p data-en="Automatically with zero duplicate overlays. When both DLLs are in Mods, Creator Toolkit detects SlimeMap, disables its own minimap and compass and hands screen ownership over. Without Creator Toolkit, SlimeMap runs 100% standalone.">Автоматически и без дублей. Когда обе DLL лежат в Mods, Creator Toolkit сам отключает свою мини-карту и компас и передаёт управление SlimeMap. Без Creator Toolkit мод работает полностью самостоятельно.</p></details>
+    <details><summary data-en="Does it work in co-op with Lycoreia 2.2.0-rc1?">Работает ли мини-карта в кооперативе Lycoreia?</summary><p data-en="Yes. SlimeMap connects via the official public Lycoreia SDK v1 (no Lycoreia.dll dependency), displays teammates in your zone with facing arrow and StreamerMode support, hides cleanly while co-op overlays (ChatHud, CoopWheel, LycoreiaMenu) are open and keeps guest waypoints per host server.">Да. SlimeMap подключается через официальный Lycoreia SDK v1 (без жёсткой зависимости от Lycoreia.dll), показывает напарников в зоне с направлением взгляда и поддержкой StreamerMode, аккуратно скрывается при открытом меню/чате коопа и хранит метки гостя отдельно по серверу.</p></details>
+    <details><summary data-en="Does SlimeMap contain cheats or modify save files?">Есть ли читы и меняет ли мод сохранения?</summary><p data-en="No cheats and zero Harmony hooks (InstalledHooks = 0). Your .sav files are never edited; settings and waypoints live in UserData\SlimeMap. Remove SlimeMap.dll from Mods at any time to uninstall cleanly.">Никаких читов и 0 Harmony-хуков. Файлы .sav не изменяются — настройки и метки хранятся отдельно в UserData\SlimeMap. Чтобы удалить мод, закрой игру и убери SlimeMap.dll из папки Mods.</p></details>
+    <details><summary data-en="How do I change or detect the language in v1.2.0?">Как выбрать или определить язык интерфейса в v1.2.0?</summary><p data-en="SlimeMap supports all 9 game languages (RU, EN, FR, DE, ES, PT, ZH, JA, KO) with dynamic CJK font support. Thanks to PR #1 (@Akiba275), it uses your OS display culture until the game locale loads and maps regional variants like en-GB, zh-Hans, pt-BR and es-419 automatically — plus v1.2.0 adds a persistent 1-click language switcher button (Auto / EN / RU / …) right in the F7 settings header (saved in UserData\SlimeMap\language.cfg).">Поддерживаются все 9 языков игры (RU, EN, FR, DE, ES, PT, ZH, JA, KO) с динамической CJK-типографикой. Благодаря PR #1 (@Akiba275) мод использует язык ОС до загрузки локали игры и корректно распознаёт региональные варианты вроде en-GB, zh-Hans, pt-BR и es-419 — а прямо в шапке окна F7 теперь есть кнопка переключения языка в 1 клик (Авто / EN / RU / …), сохраняемая в UserData\SlimeMap\language.cfg.</p></details>
+    <div class="help-links">
+      <a href="https://github.com/slitvin12/SlimeMap/blob/main/docs/MANUAL.md"><span data-en="Full guide (RU)">Полное руководство</span> <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="https://slitvin12.github.io/SR2-CreatorToolkit/"><span data-en="Creator Toolkit">Creator Toolkit</span> <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="https://slitvin12.github.io/SlimeFPS/"><span data-en="SlimeFPS">SlimeFPS</span> <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="https://slitvin12.github.io/ClassicSlimes/"><span data-en="Classic Slimes">Classic Slimes</span> <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="https://github.com/slitvin12/SlimeMap/issues"><span data-en="Report an issue">Сообщить об ошибке</span> <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="creator" href="https://github.com/slitvin12"><img width="48" height="48" src="media/icon-minimap.webp" alt="">slitvin12</a>
+    <p data-en="An unofficial fan mod (MIT). Slime Rancher 2 and its assets © Monomi Park.">Неофициальный фанатский мод (MIT). Slime Rancher 2 и игровые материалы © Monomi Park.</p>
+    <a class="top" href="#home" aria-label="Наверх" data-label="Back to top"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
+  </div>
+</footer>
+<dialog id="lightbox" aria-labelledby="lightbox-title">
+  <div class="movie-bar"><h2 id="lightbox-title" data-en="SlimeMap • v1.2.0">SlimeMap • v1.2.0</h2><button type="button" aria-label="Закрыть" data-label="Close" id="close" autofocus><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <img id="lightbox-img" src="media/showcase-hud.webp" width="1440" height="810" alt="">
+  <div class="movie-info"><span id="lightbox-caption" data-en="In-game screenshot">Кадр из игры</span><a id="lightbox-open" href="media/showcase-hud.webp" target="_blank" rel="noopener" data-en="Open full image">Открыть оригинал</a></div>
+</dialog>
+</body>
+</html>

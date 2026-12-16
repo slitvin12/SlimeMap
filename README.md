@@ -1,61 +1,87 @@
-# SlimeMap для Slime Rancher 2
+<p align="center">
+  <a href="https://slitvin12.github.io/SlimeMap/"><img src="docs/media/banner.webp" width="100%" alt="SlimeMap 1.2.0 — автономная мини-карта, атлас, компас и Остров Классики для Slime Rancher 2"></a>
+</p>
 
-Миникарта как отдельный мод на **MelonLoader**: все метки атласа, рельеф, маркер игрока и компас. Собран из того же исходного кода, что и [Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit), и работает **без него**.
+<p align="center">
+  <a href="https://github.com/slitvin12/SlimeMap/releases/download/v1.2.0/SlimeMap-1.2.0.zip"><img src="docs/media/btn-download.png" width="33%" alt="Скачать SlimeMap v1.2.0"></a>
+  <a href="docs/MANUAL.md"><img src="docs/media/btn-manual.png" width="29%" alt="Открыть полное руководство"></a>
+  <a href="https://slitvin12.github.io/SlimeMap/"><img src="docs/media/btn-site.png" width="31%" alt="Открыть веб-страницу мода"></a>
+</p>
 
-> *English:* SlimeMap is a standalone MelonLoader minimap mod for Slime Rancher 2: all atlas markers (pods, gordos, drones, resources, custom waypoints), terrain, a crisp player marker, Lycoreia 2.x co-op peers and a compass. Settings open with **F7**. It is built from the same source as Creator Toolkit but does not require it; when both are installed, Creator Toolkit automatically disables its own minimap and compass, so nothing is drawn twice.
+<p align="center">
+  <strong>Автономная мини-карта, атлас, радар и компас для Slime Rancher 2. Без читов, без Harmony-хуков — настройки по F7.</strong><br>
+  <a href="#установка">Установка</a> · <a href="https://github.com/slitvin12/SlimeMap/releases/tag/v1.2.0">Релиз 1.2.0</a> · <a href="docs/MANUAL.md">Полное руководство</a> · <a href="https://slitvin12.github.io/SlimeMap/?lang=en" lang="en">English</a>
+</p>
 
-**Автор:** [slitvin12](https://github.com/slitvin12) · **Версия:** 1.1.1 · Неофициальный фанатский мод, не связан с Monomi Park.
+## Навигация без лишнего
 
-## Требования
+Загрузи сохранение и нажми **F7** (клавишу можно сменить в окне настроек или через `hotkey.cfg`) — откроется компактная панель на **9 языках** (`RU`, `EN`, `FR`, `DE`, `ES`, `ZH`, `JA`, `KO`, `PT`) с автоопределением языка игры/ОС (`en-GB`, `zh-Hans`, `pt-BR`, `es-419`) и кнопкой переключения языка в 1 клик прямо в заголовке окна.
 
-- Slime Rancher 2 **1.3.0** (Windows).
-- [MelonLoader](https://github.com/LavaGang/MelonLoader) **0.7.x** (проверено на 0.7.3).
+<p align="center">
+  <a href="https://slitvin12.github.io/SlimeMap/#features"><img src="docs/media/showcase-settings.webp" width="49%" alt="Окно настроек SlimeMap (F7), живая мини-карта и полоса компаса в Оранжерее"></a>
+  <a href="https://slitvin12.github.io/SlimeMap/#spotlight"><img src="docs/media/showcase-island.webp" width="49%" alt="Топографическая мини-карта Острова Классики (Classic Slimes 1.4.0) с биомами и Древним порталом"></a>
+</p>
+
+Следи за рельефом, капсулами с сокровищами, гордо, дронами, напарниками в **Lycoreia** и биомами **Острова Классики** прямо в углу экрана. Мод собран из общей кодовой базы [Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit), работает полностью самостоятельно и не изменяет файлы сохранений.
+
+## Главные возможности
+
+| Модуль | Что умеет | Где настроить |
+| :--- | :--- | :--- |
+| <img src="docs/media/icon-minimap.webp" width="40" alt="" align="absmiddle"> **Мини-карта и компас** | Режимы **Выкл / Рельеф / Радар**, размер `S/M/L`, масштаб `30–300 м`, любой угол, прозрачность, **Север сверху** или по взгляду, полоса компаса (`50–1000 м`, `1–16` меток). | Клавиша **F7** · `navigation.cfg` |
+| <img src="docs/media/icon-atlas.webp" width="40" alt="" align="absmiddle"> **450+ меток атласа и капсул** | Капсулы с сокровищами, гордо, телепорты, узлы карты, исследовательские и фантомные дроны (12 маршрутов), ресурсы, двери, горшочки и автономный радар (`25–250 м`). | Автоматически на диске и компасе |
+| <img src="docs/media/icon-island.webp" width="40" alt="" align="absmiddle"> **Поддержка Острова Классики** | Контурный рельеф острова из [Classic Slimes 1.4.0+](https://github.com/slitvin12/ClassicSlimes), пины всех 6 биомов, метка Древнего портала, 2 узла карты и классические гордо (`Rad`, `Quantum`, `Mosaic`). | Автоматически при наличии мода |
+| <img src="docs/media/icon-coop.webp" width="40" alt="" align="absmiddle"> **Кооператив Lycoreia** | Официальный **Lycoreia SDK v1** (`2.2.0-rc1`): маркеры друзей в реальном времени, взгляд, `StreamerMode`, гейты ввода (`ChatHud`, `CoopWheel`, `LycoreiaMenu`) и метки гостя по серверу. | Подключается автоматически |
+| <img src="docs/media/icon-lang.webp" width="40" alt="" align="absmiddle"> **9 языков и свои метки** | До **32** пользовательских меток на сейв (6 цветов), автоопределение локали (`en-GB`, `zh-Hans`, `pt-BR`, `es-419`), кнопка **переключения языка в 1 клик** (`Авто / EN / RU / …`, сохраняется в `language.cfg`) и динамическая CJK-типографика. | Кнопка языка в **F7** · `language.cfg` |
+
+[Посмотреть все возможности на сайте →](https://slitvin12.github.io/SlimeMap/#features)
 
 ## Установка
 
-1. Установите MelonLoader в папку игры и один раз запустите игру.
-2. Скачайте `SlimeMap.dll` со страницы [Releases](https://github.com/slitvin12/SlimeMap/releases/latest).
-3. Положите файл в `<папка игры>\Mods\`.
-4. Загрузите сохранение и нажмите **F7** — откроются настройки миникарты. **Esc** закрывает окно. Клавишу можно переназначить кнопкой «изменить…» в окне настроек (удобно на ноутбуках); выбор хранится в `hotkey.cfg`.
+Нужны **Slime Rancher 2 1.3.0** для Windows и [MelonLoader 0.7+](https://github.com/LavaGang/MelonLoader/releases).
 
-   **Если F7 не нажимается и окно не открывается:** смените клавишу без окна — откройте блокнотом `<папка игры>\UserData\SlimeMap\hotkey.cfg` (создаётся при первом запуске) и замените `menu.key=F7` на другую клавишу, например `menu.key=Home`, затем перезапустите игру. Подойдут имена клавиш Unity: `F2`–`F12`, буквы, цифры, `Home`, `End`, `PageUp`, `PageDown`, клавиши нумпада (`Keypad0`–`Keypad9`).
+1. Закрой игру и при желании сделай копию сохранений.
+2. Установи MelonLoader, один раз запусти игру и закрой её, чтобы появилась папка `Mods`.
+3. [Скачай SlimeMap-1.2.0.zip](https://github.com/slitvin12/SlimeMap/releases/download/v1.2.0/SlimeMap-1.2.0.zip) (или отдельный `SlimeMap.dll`) и положи `SlimeMap.dll` прямо в `Slime Rancher 2\Mods`.
+4. Загрузи сохранение, нажми **F7** и выбери режим **Рельеф** или **Радар** (по умолчанию мини-карта выключена).
 
-Миникарта по умолчанию выключена: выберите режим «Рельеф» или «Радар» в настройках. Язык интерфейса следует языку игры (9 языков игры: русский, английский, французский, немецкий, испанский, китайский, японский, корейский, португальский). Настройки хранятся в `<папка игры>\UserData\SlimeMap\navigation.cfg`.
-
-## Возможности
-
-- **Мини-карта.** Режимы «Выкл / Рельеф / Радар», размер S/M/L, масштаб 30–300 м, любой угол экрана, непрозрачность, «по взгляду» или «север сверху», живой предпросмотр в настройках.
-- **Все метки атласа.** Капсулы с сокровищами, гордо, телепорты, ноды карты, исследовательские и фантомные дроны с маршрутами, ресурсы, двери и механизмы, горшочки и спавнеры; группы слоёв.
-- **Свои метки.** До 32 меток на сейв: имя, 6 цветов, маяк в мире и цель компаса. Хранятся отдельно от `.sav` и не смешиваются между сейвами.
-- **Радар.** Объекты любых категорий (слаймы, ларго, гордо, еда, плорты, ресурсы) в радиусе 25–250 м: подсветка в мире, показ на компасе и мини-карте.
-- **Компас.** Дальность 50–1000 м, от 1 до 16 меток, приоритет фантомных дронов.
-- **Рельеф и маркер игрока.** Тёмный диск с тонким ободком, значок «N», цель компаса на краю с расстоянием; маркер Беатрикс пересчитывается под точный размер на экране.
-
-## Новое в 1.1.1
-
-- **Кооператив Lycoreia 2.0.0 / 2.1.0-rc4.** На миникарте отображаются напарники в текущей зоне (цвет, направление взгляда, прижим к краю и никнейм с поддержкой Streamer Mode). Пользовательские метки у гостя сохраняются в отдельном файле для каждого сервера (`waypoints-coop_<HostId>.json`). Учтены новые оверлеи `Lycoreia 2.1.0-rc4` (`Lycoreia.Owned.Components.UI.ChatHud`, `InputGate`, `LycoreiaMenu`, радиальное колесо `CoopWheel` на СКМ, `WhatsNewPopup`): клавиша настроек (`F7`) и окно SlimeMap не конфликтуют с ними и прячут миникарту на время открытого меню коопа, а метки компаса сохраняют свой цвет рядом с другими игроками.
-- **Автономный каталог объектов (`Actors.Tick`).** Исправлен сбор каталога при работе SlimeMap без Creator Toolkit: радар, иконки ресурсов, слаймов/ларго и гордо теперь корректно работают полностью автономно.
-- **Совместимость с Classic Slimes (1.3.5+) и ларго.** Классические гордо (`Rad`, `Quantum`, `Mosaic`) и их иконки подхватываются миникартой автоматически; компас использует иконку базового слайма для ларго без собственной иконки.
-- **Совместимость со Starlight.** Настройки SlimeMap и меню Starlight автоматически уступают друг другу и не конфликтуют с нативными окнами.
-
-## Совместимость с другими модами
-
-Если рядом загружен [Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit), он сам отключает свою мини-карту и компас и показывает заметку о передаче управления в «Карта → Навигация». Двойных меток и двух компасов не бывает. Без Creator Toolkit SlimeMap работает полностью самостоятельно. Также проверена совместимость с **Lycoreia 2.x**, **Starlight**, **[Classic Slimes](https://github.com/slitvin12/ClassicSlimes)** и **[SlimeFPS](https://github.com/slitvin12/SlimeFPS)**.
-
-Мод не содержит игровых читов и не меняет сохранения.
-
-## Исходный код
-
-Разработка ведётся в монорепозитории [SR2-CreatorToolkit](https://github.com/slitvin12/SR2-CreatorToolkit): каталог `src/slimemap` (host-класс и окно настроек) линкует общий код `src/creator` без изменений. Сборка — из корня того репозитория после подготовки `refs/` и локального .NET SDK (инструкция в его README):
-
-```powershell
-.\_work\dotnet\dotnet.exe build src\slimemap\SlimeMap.csproj -c Release
+```text
+Slime Rancher 2/
+└── Mods/
+    └── SlimeMap.dll
 ```
 
-## Проверено
+<details>
+<summary><b>Как проверить загрузку или сменить F7 на ноутбуке?</b></summary>
 
-Сборка: 0 предупреждений / 0 ошибок (net6.0). Офлайн-проверки общего кода: **5114 PASS** + **20 оффлайн-проверок immutable-gate**. Живая совместная проверка именно сборки 1.1.1 в 2-player коопе Lycoreia запланирована отдельно.
+- В файле `MelonLoader\Latest.log` найди строку `SlimeMap 1.2.0 initialized; minimap only, settings key F7.`. Контрольные суммы лежат в [SHA256SUMS.txt](https://github.com/slitvin12/SlimeMap/releases/download/v1.2.0/SHA256SUMS.txt).
+- Если клавиша **F7** перехватывается ноутбуком, открой блокнотом `UserData\SlimeMap\hotkey.cfg` и замени `menu.key=F7`, например, на `menu.key=Home`, затем перезапусти игру. Внутри игры клавишу можно сменить кнопкой **«F7 · изменить…»**.
 
-## Лицензия
+</details>
 
-Код мода распространяется по лицензии [MIT](LICENSE). Сторонние материалы под неё не подпадают (подробно — [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)): Slime Rancher 2, её названия и графика принадлежат Monomi Park; значки и часть меток взяты с Fandom-вики ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)).
+<details>
+<summary><b>Как работает с Creator Toolkit, Classic Slimes, Lycoreia и SlimeFPS?</b></summary>
+
+- **[Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit):** при совместной установке Creator Toolkit автоматически отключает собственную мини-карту и компас и передаёт экран SlimeMap — двойных оверлеев не бывает. Без Creator Toolkit SlimeMap полностью автономен.
+- **[Classic Slimes 1.4.0+](https://github.com/slitvin12/ClassicSlimes):** без жёсткой зависимости открывает контурный рельеф Острова Классики, 6 биомов, Древний портал, 2 узла карты и классические гордо (при отсутствии мода полностью скрыто без предупреждений).
+- **Lycoreia 2.x (`2.2.0-rc1`):** подключается через официальный публичный SDK v1 (без зависимости от `Lycoreia.dll`), отображает напарников с поддержкой `StreamerMode`, уважает `ChatHud`/`InputGate`/`CoopWheel`/`LycoreiaMenu` и сохраняет метки гостя отдельно для каждого сервера (`waypoints-coop_<HostId>.json`).
+- **[SlimeFPS](https://github.com/slitvin12/SlimeFPS) и Starlight:** работают рядом без конфликтов; окна настроек автоматически уступают друг другу.
+
+</details>
+
+<details>
+<summary><b>Есть ли читы и меняется ли сохранение?</b></summary>
+
+Нет. В SlimeMap **0 Harmony-хуков** и нет игровых читов. Файлы `.sav` не изменяются — все настройки хранятся отдельно в `UserData\SlimeMap\navigation.cfg`, `hotkey.cfg` и `language.cfg`. Для удаления достаточно закрыть игру и убрать `SlimeMap.dll` из папки `Mods`.
+
+</details>
+
+## Документация и экосистема
+
+[Новое в 1.2.0](docs/MANUAL.md#новое-в-120) · [Все настройки F7](docs/MANUAL.md#настройки-окна-f7) · [Сборка из исходников](docs/MANUAL.md#сборка-из-исходников) · [Сообщить об ошибке](https://github.com/slitvin12/SlimeMap/issues)
+
+Другие моды серии: [Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit) · [SlimeFPS](https://github.com/slitvin12/SlimeFPS) · [Classic Slimes](https://github.com/slitvin12/ClassicSlimes)
+
+---
+
+Автор мода — [slitvin12](https://github.com/slitvin12). SlimeMap — бесплатный неофициальный фанатский мод под лицензией [MIT](LICENSE). Slime Rancher 2 и игровые материалы © Monomi Park. [Подробнее о материалах](THIRD-PARTY-NOTICES.md).
